@@ -191,9 +191,9 @@ final class MediaCategoryAdminTest extends ApiTestCase
         $token = (string) $this->client->request('GET', '/admin/media-categories')
             ->filter('[data-gm-sortable-tree-csrf-token-value]')->attr('data-gm-sortable-tree-csrf-token-value');
 
-        // #[IsCsrfTokenValid]: the admin firewall handles the JSON requests.
+        // #[IsCsrfTokenValid]: a JSON request keeps Symfony's 403 (no login redirection since 8.2).
         $this->reorder(['ids' => [$videos->getId(), $photos->getId()], 'parent_id' => null], 'invalid');
-        self::assertResponseRedirects('/admin/login');
+        self::assertResponseStatusCodeSame(403);
 
         $this->reorder(['ids' => [$clips->getId(), $videos->getId(), $photos->getId()], 'parent_id' => null], $token);
         self::assertResponseIsSuccessful();

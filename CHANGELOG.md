@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Requires Symfony 8.2 and `gingerminds/symfony-core` 1.11. With `#[IsCsrfTokenValid]`, an invalid
+  token on a file library action (not a resource route) is now a 403 instead of a redirection to
+  the login page. The basket purge task of `symfony/scheduler` needs `symfony/messenger`, which
+  Symfony 8.2 now requires to boot the scheduler. The card titles of the media and media category
+  forms are `<h2 class="card-title h5">` (were `<h5>`), same look, like the core 1.11.
 - **BC break** — requires `gingerminds/symfony-core` ^1.10:
   - the bundle extends the core `AbstractResourceBundle`: the file, media and media category admin
     resources are registered on load (below the project `gingerminds_core.resources`), the basket
