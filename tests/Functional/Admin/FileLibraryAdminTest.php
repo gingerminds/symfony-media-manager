@@ -48,7 +48,7 @@ final class FileLibraryAdminTest extends ApiTestCase
         $crawler = $this->client->request('GET', '/admin/files');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h4', 'File library');
+        self::assertSelectorTextContains('h1', 'File library');
         self::assertCount(1, $crawler->filter('#gm-sidebar a[href="/admin/files"]'));
         self::assertSame(['notes.txt'], $this->names($crawler));
         self::assertCount(0, $crawler->filter('input[type="file"], .gm-file-card-check, [data-controller~="gm-file-upload"]'));
@@ -76,8 +76,8 @@ final class FileLibraryAdminTest extends ApiTestCase
 
         $this->client->request('POST', '/admin/files/directories', ['_token' => 'invalid', 'parent' => '', 'name' => 'docs']);
 
-        // #[IsCsrfTokenValid]: not a resource route, the admin firewall handles it.
-        self::assertResponseRedirects('/admin/login');
+        // #[IsCsrfTokenValid]: not a resource route, Symfony's 403 since 8.2.
+        self::assertResponseStatusCodeSame(403);
         self::assertSame([], $this->directories->directories(''));
     }
 

@@ -9,3 +9,4 @@
 .DS_Store
 /tests/Application/config/reference.php
 /.idea/
+/tests/Application/config/schema.json
