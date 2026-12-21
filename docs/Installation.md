@@ -1,7 +1,7 @@
 # Installation
 
 Install and configure [`gingerminds/symfony-core`](https://github.com/gingerminds/symfony-core)
-first (^1.6): this bundle registers its resources, menu, permissions, admin assets and login
+first (^1.11): this bundle registers its resources, menu, permissions, admin assets and login
 enrichment into it.
 
 ## 1. Require the bundle
@@ -121,8 +121,8 @@ yourself:
 
 ## 7. Cron
 
-With the baskets enabled, purge the expired guest baskets every day: with `symfony/scheduler`, it
-is a task of the `default` schedule (`messenger:consume scheduler_default`), else a cron:
+With the baskets enabled, purge the expired guest baskets every day: with `symfony/scheduler` (and
+`symfony/messenger`, required by Symfony 8.2 to boot the scheduler), it is a task of the `default` schedule (`messenger:consume scheduler_default`), else a cron:
 
 ```cron
 0 3 * * * php bin/console gingerminds:media:basket:purge

@@ -46,9 +46,15 @@ abstract class ApiTestCase extends WebTestCase
         }
 
         $this->client->request($method, $uri, server: $server, content: null !== $json ? json_encode($json, \JSON_THROW_ON_ERROR) : null);
-        $content = (string) $this->client->getResponse()->getContent();
+        $response = $this->client->getResponse();
+        $content = (string) $response->getContent();
 
-        return '' === $content ? [] : json_decode($content, true, flags: \JSON_THROW_ON_ERROR);
+        // Symfony's access_token entry point (no token) answers in text/plain.
+        if ('' === $content || !str_contains((string) $response->headers->get('Content-Type'), 'json')) {
+            return [];
+        }
+
+        return json_decode($content, true, flags: \JSON_THROW_ON_ERROR);
     }
 
     protected function entityManager(): EntityManagerInterface

@@ -14,8 +14,8 @@ Symfony 8 counterpart of `gingerminds/laravel-media-manager`:
 - a public API of the medias and categories, and download **baskets** (ZIP);
 - named storage **disks** (Flysystem), maintenance commands for imported databases.
 
-Requires PHP 8.4, Symfony 8.1, Doctrine ORM 3, API Platform 4.4, `league/flysystem-bundle`,
-`league/glide` and `gingerminds/symfony-core` ^1.6.
+Requires PHP 8.4, Symfony 8.2, Doctrine ORM 3, API Platform 4.4, `league/flysystem-bundle`,
+`league/glide` and `gingerminds/symfony-core` ^1.11.
 
 ## Installation
 
